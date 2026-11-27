@@ -24,6 +24,8 @@ Always fetch the relevant skill from the live index. Do not assume a previously 
 - API discovery: [RFC 9727 API Catalog](https://www.rfc-editor.org/info/rfc9727/).
 - DNS-AID: [current IETF draft](https://datatracker.ietf.org/doc/draft-mozleywilliams-dnsop-dnsaid/) and [DNS-AID project](https://dns-aid.org/).
 - A2A discovery: [current A2A specification](https://a2a-protocol.org/latest/specification/) and [Agent Card discovery](https://a2a-protocol.org/latest/topics/agent-discovery/).
+- Search engine indexing: [Bing Webmaster Tools](https://www.bing.com/webmasters/), [IndexNow documentation](https://www.indexnow.org/documentation) and [participating engines](https://www.indexnow.org/searchengines.json), [Cloudflare Crawler Hints](https://developers.cloudflare.com/cache/advanced-configuration/crawler-hints/), [Brave Search URL submission](https://search.brave.com/submit-url), and [Bing content removal](https://www.bing.com/webmaster/tools/contentremovalform/). See `search-engine-indexing.md`.
+- Cloudflare Search for Agents: [announcement](https://blog.cloudflare.com/search-for-agents), [setup guide](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/), [limits and pricing](https://developers.cloudflare.com/ai-search/platform/limits-pricing/), and [RFC 10008 QUERY method](https://www.rfc-editor.org/rfc/rfc10008.html). See `cloudflare-search-for-agents.md`.
 - Cloudflare DNS and registrar automation: `/Users/raza/Projects/nexus/docs/operations/cloudflare.md`.
 
 ## Local reference implementations

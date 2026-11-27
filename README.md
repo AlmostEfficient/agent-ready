@@ -39,7 +39,8 @@ The recurring capability groups are:
 4. **In-page actions**: WebMCP tools for genuine browser-visible actions such as search, filtering, or public data retrieval.
 5. **API discovery**: an API catalog and machine-readable contract only when a real public API exists.
 6. **Network discovery and trust**: DNS-AID records backed by DNSSEC for public agent endpoints.
-7. **Operational verification**: build checks, browser checks, live response checks, DNS validation, and a fresh readiness scan.
+7. **Search engine indexing**: Bing Webmaster Tools, IndexNow, and Brave Search submission, so search-backed assistants find the site. See `search-engine-indexing.md`.
+8. **Operational verification**: build checks, browser checks, live response checks, DNS validation, and a fresh readiness scan.
 
 See `sources.md` before implementing any of these. Exact formats and detection methods change quickly.
 
@@ -54,6 +55,7 @@ Other checks are conditional:
 - A2A Agent Cards apply only when the product exposes an actual A2A service.
 - API catalogs apply only when a real API contract can be published.
 - Commerce protocols apply only to real commerce flows.
+- Cloudflare Search for Agents applies only to Cloudflare-proxied sites with meaningful public content. See `cloudflare-search-for-agents.md`.
 
 A high applicable score is more valuable than a larger raw score produced by fictional endpoints.
 
@@ -67,7 +69,8 @@ Use the same loop whether agent readiness is designed in from the beginning or a
 4. **Research:** use `sources.md` and apply the freshness gate in `AGENTS.md`.
 5. **Implement:** use the target framework's native static files, routes, middleware, headers, and browser APIs.
 6. **Verify:** run repository checks, inspect actual HTTP behavior and browser registration, deploy through the existing provider, then scan the live hostname again.
-7. **Hand off:** state the achieved level, applicable passes, intentional omissions, deployment state, and any unpushed or unrelated local changes.
+7. **Index:** register the live hostname with Bing and Brave and set up IndexNow, following `search-engine-indexing.md`. The scanner does not check this step, so do it even when the score is already high.
+8. **Hand off:** state the achieved level, applicable passes, intentional omissions, deployment state, and any unpushed or unrelated local changes.
 
 ## Typical implementation shape
 
@@ -106,7 +109,8 @@ The work is not finished when files exist or a deployment command succeeds. Veri
 - Agent Skills integrity and truthful descriptions;
 - WebMCP registration in a supported browser or the current scanner;
 - authoritative DNS records plus DNSSEC validation;
-- the deployed canonical hostname with a fresh readiness scan.
+- the deployed canonical hostname with a fresh readiness scan;
+- Bing Webmaster Tools verification, sitemap submission, a working IndexNow key, and Brave submission.
 
 Then report:
 
@@ -114,6 +118,7 @@ Then report:
 - which applicable capabilities pass;
 - which capabilities were intentionally omitted and why;
 - whether DNS, deployment, and source control are fully complete;
+- search indexing status, including any human steps left, such as a Webmaster Tools sign-in;
 - any unrelated dirty work that was preserved.
 
 The live site is the source of truth.
