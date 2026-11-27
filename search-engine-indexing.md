@@ -28,7 +28,8 @@ Bing's index also feeds Microsoft Copilot and some partner AI products.
 2. **Submit the sitemap** in the Sitemaps tool ([help](https://www.bing.com/webmasters/help/sitemaps-3b5cf6ed)). XML, RSS, Atom, and plain-text sitemaps are accepted. Then use URL Inspection to confirm the home page can be indexed.
 3. **IndexNow**, so Bing hears about changes as soon as they happen ([protocol documentation](https://www.indexnow.org/documentation), [Bing's IndexNow help](https://www.bing.com/webmasters/help/indexnow-0z209wby)). Bing strongly recommends IndexNow over its own URL Submission API, which it says may be deprecated.
    - Generate a key of 8 to 128 letters, numbers, or dashes, and serve it as a UTF-8 text file named `<key>.txt` at the site root. The key is public by design.
-   - On Cloudflare-proxied sites, turn on [Crawler Hints](https://developers.cloudflare.com/cache/advanced-configuration/crawler-hints/) instead of writing code. It sends IndexNow notices when cached content changes, and Bing's IndexNow dashboard lists Cloudflare as a submission source.
+   - On Cloudflare-proxied sites, turn on [Crawler Hints](https://developers.cloudflare.com/cache/advanced-configuration/crawler-hints/) instead of writing code. It sends IndexNow notices when cached content changes, and Bing's IndexNow dashboard lists Cloudflare as a submission source. Cloudflare documents only the dashboard toggle (Caching > Configuration). The operator token in Nexus could not turn it on through the API on 2026-11-27, so expect a human click.
+   - Even with Crawler Hints on, submit every sitemap URL once through IndexNow at launch. Crawler Hints only reports pages as they change.
    - On Vercel and other hosts, no built-in option was found. After each production deploy, POST changed or new URLs to `https://api.indexnow.org/indexnow` with `{host, key, keyLocation, urlList}`. A small step in the existing deploy flow is enough. Do not add a new scheduled job just for this.
    - A 200 or 202 response means the notice was accepted. A 403 means the key file is wrong, and a 422 means the URLs do not match the host.
    - Engines that take part share submissions with each other. That includes Bing, Yandex, Seznam, Naver, Yep, and others ([live list](https://www.indexnow.org/searchengines.json)). Google does not take part.
@@ -37,7 +38,7 @@ Bing's index also feeds Microsoft Copilot and some partner AI products.
 
 ## Brave
 
-Submit the home page and a few key public pages one at a time through [Brave Search's URL submission form](https://search.brave.com/submit-url). The form takes one URL at a time, asks Brave to re-fetch it, and has no API, so do this once at launch and again after a major restructure. It publishes no limits.
+Submit the home page and a few key public pages one at a time through [Brave Search's URL submission form](https://search.brave.com/submit-url). The form takes one URL at a time, asks Brave to re-fetch it, and has no official API. A headless browser can fill it in. Do this once at launch and again after a major restructure. It publishes no limits.
 
 ## Removing or replacing pages
 
